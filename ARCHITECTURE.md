@@ -12,7 +12,7 @@ cronfold/
   conformance.py  JSON-lines adapter runner and corpus loader
   report.py       Text, JSON, JUnit XML, SARIF 2.1.0 renderers
   cli.py          argparse CLI (check, next, explain, conformance)
-  cases/*.json    Declarative conformance corpus (34 cases)
+  cases/*.json    Declarative conformance corpus (41 cases)
 adapters/         Reference adapter + croniter differential adapter
 tools/            Independent corpus generator (minute-scanning oracle)
 tests/            Unit, integration, property/fuzz, negative, and E2E tests
@@ -32,7 +32,7 @@ examples/         Sample schedules in four supported formats
 
 `tools/build_corpus.py` generates expected UTC instants by scanning UTC one minute at a time and checking PEP 495 round-trips, then detecting offset transitions and shifting matching gap wall times by the exact gap duration. `engine.ReferenceSchedule` instead enumerates local calendar dates and resolves each candidate wall time directly.
 
-`cronfold conformance --self-check` cross-validates these two algorithms against all 34 corpus cases. Agreement between them reduces the risk that the conformance corpus merely encodes bugs in the reference evaluator.
+`cronfold conformance --self-check` cross-validates these two algorithms against all 41 corpus cases. Agreement between them reduces the risk that the conformance corpus merely encodes bugs in the reference evaluator.
 
 ## Error and safety model
 

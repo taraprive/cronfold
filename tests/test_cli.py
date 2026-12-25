@@ -5,6 +5,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from cronfold import load_corpus
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -132,7 +134,7 @@ def test_conformance_report_only():
     assert informational.returncode == 0
     summary = json.loads(informational.stdout)
     assert summary["failed"] > 0
-    assert summary["failed"] + summary["passed"] + summary["errors"] == 34
+    assert summary["failed"] + summary["passed"] + summary["errors"] == len(load_corpus())
 
 
 def test_cli_error_paths():

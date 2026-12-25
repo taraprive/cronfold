@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format is based on 
 ### Added
 
 - An optional APScheduler 4.x differential adapter that reports native `CronTrigger` instants and per-case errors without translating DST policies.
+- Seven conformance cases for 30-minute and 45-minute-offset folds (Lord Howe, Chatham) and historical transition minutes (Caracas 2016, Apia 2011), bringing the corpus to 41 cases.
 
 ## [0.1.1] - 2026-12-25
 
