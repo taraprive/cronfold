@@ -7,7 +7,7 @@ Cron expressions specify *local wall-clock times*, but daylight saving time (DST
 - **Zero runtime dependencies** (Python 3.10+, standard library `zoneinfo`)
 - **PEP 495 exact classification** of wall times against the IANA timezone database
 - **Deterministic reference oracle** that enumerates calendar wall times, so pathological gaps/folds cannot cause infinite loops or duplicate firings
-- **34-case conformance corpus** covering 1-hour, 30-minute, and 24-hour gaps/folds, half-hour/45-minute offsets, cron field semantics, and window boundaries
+- **41-case conformance corpus** covering 1-hour, 30-minute, and 24-hour gaps/folds, half-hour/45-minute offsets, cron field semantics, historical transitions, and window boundaries
 - **JSON-lines adapter protocol** — test any scheduler written in any language
 - **Machine-readable reports**: text, JSON, JUnit XML, and SARIF 2.1.0
 
@@ -112,18 +112,18 @@ Adapters speak a small JSON-lines protocol ([docs/PROTOCOL.md](docs/PROTOCOL.md)
 
 Bundled adapters:
 
-- `adapters/reference_adapter.py` — template and sanity check (34/34 pass)
+- `adapters/reference_adapter.py` — template and sanity check (41/41 pass)
 - `adapters/croniter_adapter.py` — exposes real `croniter` 8.0.1 behavior without policy translation
 - `adapters/apscheduler_adapter.py` — exposes APScheduler 4.0.0a6 `CronTrigger` results directly, including divergences from cronfold policies
 
-Measured with `croniter 8.0.1` on Python 3.11 (Windows, system tzdata):
+Measured with `croniter 8.0.1` on Python 3.12 (Windows, tzdata 2026.6):
 
 ```
 cronfold conformance --adapter "python adapters/croniter_adapter.py"
-Cases: 34 | passed=19 failed=14 errors=1
+Cases: 41 | passed=22 failed=18 errors=1
 ```
 
-The `error` is `impossible-date` (`0 0 30 2 *`), where `croniter` raises `CroniterBadDateError`. The 14 failures are concrete divergences in gap shifting, fold deduplication, and DOM/DOW AND semantics. Run the command yourself to reproduce; results depend on the installed `croniter` and tzdata versions. Add `--report-only` to print the same summary while exiting `0` (used by CI for informational differential runs).
+The `error` is `impossible-date` (`0 0 30 2 *`), where `croniter` raises `CroniterBadDateError`. The 18 failures are concrete divergences in gap shifting, fold deduplication, and DOM/DOW AND semantics. Run the command yourself to reproduce; results depend on the installed `croniter` and tzdata versions. Add `--report-only` to print the same summary while exiting `0` (used by CI for informational differential runs).
 
 ### APScheduler adapter
 

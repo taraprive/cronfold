@@ -123,4 +123,4 @@ def test_normalize_instants_validation():
 
 def test_corpus_file_subset():
     path = ROOT / "cronfold" / "cases" / "dst_gaps.json"
-    assert len(load_corpus(path)) == 12
+    assert len(load_corpus(path)) == 15
